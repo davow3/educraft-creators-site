@@ -1,0 +1,27 @@
+/* Brand intro: the existing home page loads behind a short, dismissible overlay. */
+html.logo-intro-pending::before { content:""; position:fixed; inset:0; z-index:9998; background:#fff; }
+html.logo-intro-active body { overflow:hidden; }
+.logo-intro-screen { position:fixed; inset:0; z-index:9999; display:grid; place-items:center; overflow:hidden; background:#fff; color:#243a48; }
+.logo-intro-screen:focus { outline:none; }
+.logo-intro-stage { display:grid; place-items:center; width:min(42rem,88vw); }
+.logo-intro-image { display:block; width:100%; height:auto; max-height:76vh; max-height:76svh; object-fit:contain; visibility:hidden; transform-origin:50% 76%; }
+.logo-intro-screen[data-phase="drop"] .logo-intro-image { visibility:visible; animation:educraft-logo-drop 1150ms both; will-change:transform; }
+.logo-intro-screen[data-phase="hold"] .logo-intro-image, .logo-intro-screen[data-phase="exit"] .logo-intro-image { visibility:visible; transform:none; }
+.logo-intro-screen[data-phase="exit"] { animation:educraft-logo-exit 280ms ease-in both; }
+.logo-intro-skip { position:absolute; right:max(1.5rem,env(safe-area-inset-right)); bottom:max(1.5rem,env(safe-area-inset-bottom)); border:0; border-radius:.5rem; padding:.65rem .85rem; background:transparent; color:#536b79; font:inherit; font-size:.875rem; line-height:1.5; cursor:pointer; }
+.logo-intro-skip:hover { color:#246b9c; background:#f3f7fa; }
+.logo-intro-skip:focus-visible { outline:3px solid #246b9c; outline-offset:3px; }
+@keyframes educraft-logo-drop {
+  0% { transform:translateY(calc(-60vh - 60%)); animation-timing-function:cubic-bezier(.42,0,.85,.52); }
+  57% { transform:translateY(0); animation-timing-function:cubic-bezier(.16,.65,.45,1); }
+  72% { transform:translateY(-1.65rem); animation-timing-function:cubic-bezier(.45,0,.82,.5); }
+  84% { transform:translateY(0); animation-timing-function:ease-out; }
+  92% { transform:translateY(-.35rem); animation-timing-function:ease-in; }
+  100% { transform:translateY(0); }
+}
+@keyframes educraft-logo-exit { to { opacity:0; } }
+@media (max-width:480px) { .logo-intro-stage { width:90vw; } .logo-intro-skip { right:.75rem; bottom:max(1rem,env(safe-area-inset-bottom)); } }
+@media (prefers-reduced-motion:reduce) {
+  .logo-intro-screen[data-phase="drop"] .logo-intro-image { animation:none; transform:none; }
+  .logo-intro-screen[data-phase="exit"] { animation:none; }
+}

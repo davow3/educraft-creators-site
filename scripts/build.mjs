@@ -16,6 +16,9 @@ const play = (lang, app) => `https://play.google.com/store/apps/details?id=${pac
 const external = (url, text, cls = '') => `<a${cls ? ` class="${cls}"` : ''} href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(text)}</a>`;
 const button = (url, text, ghost = false) => `<a class="button ${ghost ? 'ghost' : 'primary'}" href="${esc(url)}">${esc(text)}</a>`;
 const paragraph = text => `<p>${esc(text)}</p>`;
+const introAssets = `<link rel="preload" href="/assets/educraft-logo.png" as="image" fetchpriority="high">
+<link rel="stylesheet" href="/site-intro.css?v=20261122">
+<script src="/site-intro.js?v=20261122"></script>`;
 
 function alternates(page) {
   return [
@@ -55,6 +58,7 @@ ${alternateHtml('home')}
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/styles.css?v=20261101">
 <script src="/site-language.js?v=20261110" defer></script>
+${introAssets}
 </head>
 <body>
 <main class="section">
@@ -112,7 +116,7 @@ ${languages.filter(x => x !== lang).map(x => `<meta property="og:locale:alternat
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/styles.css?v=20261101">
 <script src="/site-language.js" defer></script>
-<script src="/site-ui.js?v=20261101" defer></script>
+<script src="/site-ui.js?v=20261101" defer></script>${page === 'home' ? '\n' + introAssets : ''}
 <script type="application/ld+json">${data}</script>
 </head>
 <body${page !== 'privacy' ? ' class="has-download"' : ''} data-page="${page}">

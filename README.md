@@ -27,6 +27,14 @@ Edit `content/ja.json`, `en.json`, `es.json`, `id.json`, and `ko.json`, then reg
 
 After publishing, inspect indexing and submit the sitemap in Google Search Console when the verified owner account is available. Code validation and public deployment do not establish Google indexing, ranking, or store approval.
 
+## Brand intro
+
+The original blue/orange EduCraftCreators logo drops in, bounces lightly, and reveals the existing home page after about 2.7 seconds. The language selector and all five localized home pages share this intro. It appears once per browser tab session; manual language changes and home-page reloads in that session do not replay it. No cookies or analytics are added.
+
+The static home content, canonical URLs, hreflang links, query parameters and fragments stay in place. Explicit root language/fragment redirects run first, so the destination home shows the intro. Application and privacy pages open directly. Reduced-motion visitors get a short still logo; Skip/Escape, image errors and a 6.5-second fallback all reveal the page. JavaScript-disabled visitors immediately receive the existing static page.
+
+The PNG is the approved original, unchanged. See docs/logo-intro-2026-11-22.md.
+
 ## Separate product pages
 
 `db-bottleneck-analyzer/` and the legacy `pgscope/` route are separate from the learning-app site. Preserve their existing content and noindex settings; they are not included in the learning-app sitemap.
