@@ -138,24 +138,24 @@
       "billing": "Batalla Matemática muestra anuncios de banner. Una compra integrada permite desactivarlos; consulta Google Play y la aplicación para conocer los precios y detalles actuales.",
       "features": [
         {
-          "title": "Jugad juntos en un solo móvil",
-          "text": "Sentaos uno frente al otro y responded preguntas de matemáticas en el mismo dispositivo."
+          "title": "Juega en pareja o contra la CPU",
+          "text": "Compite frente a otra persona en un solo móvil o juega sin conexión contra la CPU, con tres niveles de dificultad."
         },
         {
-          "title": "Distintos niveles, diversión compartida",
-          "text": "Elige el curso y la dificultad adecuados para cada jugador, de modo que puedan participar niños y adultos."
+          "title": "Elige tu nivel y tu estilo",
+          "text": "Cada jugador elige su curso y nivel. Colecciona cinco tipos de accesorios en cuatro colores, como sombreros, gafas y coronas."
         },
         {
           "title": "Reta a alguien a distancia",
-          "text": "Juega duelos en línea con un amigo o con un rival aleatorio. El juego en línea requiere conexión a internet."
+          "text": "Enfréntate a un amigo o a un rival aleatorio en línea y consulta los personajes y puntuaciones de los tres primeros de cada curso."
         }
       ],
       "steps": [
-        "Elige el modo local para dos jugadores o el juego en línea.",
+        "Elige dos jugadores en un móvil, CPU sin conexión o juego en línea.",
         "Configura tu curso, nivel y personaje, y empieza el duelo.",
         "Responde preguntas de matemáticas y utiliza las acciones de combate del juego para enfrentarte a tu rival."
       ],
-      "future": "Estamos preparando duelos contra la CPU sin conexión, accesorios para los personajes y una clasificación con los tres primeros de cada curso. Algunas capturas y vídeos muestran estas próximas funciones; su disponibilidad depende de la versión distribuida por Google Play.",
+      "future": "Al 22 de noviembre de 2026, la siguiente actualización se ha enviado a revisión. Estas novedades, incluidas las matemáticas de secundaria, todavía no están disponibles públicamente en Google Play.",
       "faqs": [
         {
           "q": "¿Pueden jugar dos personas en un solo móvil?",
@@ -167,7 +167,11 @@
         },
         {
           "q": "¿Necesito conexión a internet?",
-          "a": "Los duelos en línea necesitan conexión a internet. Se está preparando un modo contra la CPU sin conexión para una futura actualización; consulta la versión y la información de Google Play."
+          "a": "Los modos para dos jugadores en un móvil y contra la CPU funcionan sin conexión. Los duelos en línea y las clasificaciones requieren internet."
+        },
+        {
+          "q": "¿Ya están disponibles las matemáticas de secundaria?",
+          "a": "Los tres años de secundaria básica japonesa forman parte de 1.1.2, en revisión en Google Play al 22 de noviembre de 2026. Tras su publicación, actualiza la app para elegir el año y las unidades estudiadas. Ambos jugadores necesitan una versión compatible para jugar en línea con estos problemas."
         },
         {
           "q": "¿Qué idiomas admite?",
@@ -177,6 +181,15 @@
           "q": "¿El juego tiene anuncios o compras?",
           "a": "El juego muestra anuncios de banner y ofrece una compra integrada para desactivarlos. Las compras se procesan mediante Google Play Billing."
         }
+      ],
+      "updateTeaser": "La versión 1.1.2, con matemáticas de secundaria y jefes cooperativos, está en revisión en Google Play.",
+      "futureTitle": "1.1.2: en revisión en Google Play",
+      "futureItems": [
+        "Problemas de los tres años de secundaria básica japonesa, con ocho unidades por año para elegir lo ya estudiado. Los cursos y unidades siguen el currículo japonés.",
+        "Cuando ambos completen cinco duelos en línea desde su último combate contra un jefe y acepten participar, podrán luchar juntos. Cada uno gana un fragmento de núcleo al vencer; con tres se crea una corona de núcleo numérico.",
+        "Repasa hasta tres errores, lee la explicación y prueba otro problema del mismo tipo. Los modos local y en línea comparten un banco que evita repetir los problemas de los cuatro duelos anteriores.",
+        "Problemas para adultos inspirados en ocho profesiones, con más tiempo para responder. La CPU en línea también modifica una puntuación de CPU independiente, con cambios de la mitad que en duelos entre personas.",
+        "Desbloquea cuatro fondos acumulando respuestas correctas. Una apertura con telón anima el inicio del duelo y se mejora la legibilidad de ajustes y resultados."
       ]
     }
   },

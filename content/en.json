@@ -138,24 +138,24 @@
       "billing": "Math Fight displays banner ads. An in-app purchase can turn ads off; check Google Play and the app for current pricing and details.",
       "features": [
         {
-          "title": "Play together on one phone",
-          "text": "Sit opposite each other and answer math questions on the same device."
+          "title": "Play together or take on the CPU",
+          "text": "Face a second player across one phone, or play offline against the CPU. Choose from three CPU difficulties."
         },
         {
-          "title": "Different levels, shared fun",
-          "text": "Choose a suitable grade and difficulty for each player, so children and adults can join in."
+          "title": "Choose your level and your look",
+          "text": "Each player chooses a grade and level. Collect five accessory types in four colors, including hats, glasses, and crowns."
         },
         {
           "title": "Challenge someone far away",
-          "text": "Use online battles with a friend or a random opponent. Online play needs an internet connection."
+          "text": "Battle a friend or a random opponent online, and see the characters and ratings of the top three players in each grade."
         }
       ],
       "steps": [
-        "Choose local two-player or online play.",
+        "Choose local two-player, offline CPU, or online play.",
         "Set your grade, level, and character, then start the battle.",
         "Answer math questions and use the game's battle actions to challenge your opponent."
       ],
-      "future": "We are preparing offline CPU battles, character accessories, and a grade-based top-three display. Some screenshots and videos show these upcoming features; availability depends on the version distributed by Google Play.",
+      "future": "As of November 22, 2026, the following update has been submitted for review. These additions, including junior-high math, are not yet publicly available on Google Play.",
       "faqs": [
         {
           "q": "Can two people play on one phone?",
@@ -167,7 +167,11 @@
         },
         {
           "q": "Do I need an internet connection?",
-          "a": "Online battles need an internet connection. An offline CPU mode is being prepared for a future update; check the version and information on Google Play."
+          "a": "Local two-player and CPU battles work offline. Online battles and rankings need an internet connection."
+        },
+        {
+          "q": "Is junior-high math available yet?",
+          "a": "Support for all three years of Japanese junior high is part of 1.1.2, under Google Play review as of November 22, 2026. After public release, update the app to choose a year and studied units. Both players need a compatible version for online matches using junior-high questions."
         },
         {
           "q": "Which languages are supported?",
@@ -177,6 +181,15 @@
           "q": "Does the game have ads or purchases?",
           "a": "The game displays banner ads and offers an in-app purchase to turn ads off. Purchases are processed through Google Play Billing."
         }
+      ],
+      "updateTeaser": "Version 1.1.2, with junior-high math and co-op bosses, is under Google Play review.",
+      "futureTitle": "1.1.2: under Google Play review",
+      "futureItems": [
+        "Math for all three years of Japanese junior high, with eight selectable units per year. Grades and units follow the Japanese curriculum.",
+        "When both players have completed five online matches since their last boss battle and both agree, team up against a boss. Each earns a Core Fragment for a win; three fragments craft a Number Core Crown.",
+        "Review up to three missed questions, read explanations, and try another question of the same type. Local and online play share a question bank that avoids the same questions from the previous four matches.",
+        "Adult questions draw on eight professions, with more answering time. Online CPU opponents also affect a separate CPU rating, with changes half the size of human-match changes.",
+        "Unlock four backgrounds through cumulative correct answers, enjoy a curtain-opening battle intro, and use clearer settings and result screens."
       ]
     }
   },

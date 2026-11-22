@@ -138,24 +138,24 @@
       "billing": "Pertarungan Matematika menampilkan iklan banner. Iklan dapat dinonaktifkan melalui pembelian dalam aplikasi; lihat Google Play dan informasi dalam aplikasi untuk harga serta rincian terbaru.",
       "features": [
         {
-          "title": "Main bersama di satu HP",
-          "text": "Duduk saling berhadapan dan jawab soal matematika di perangkat yang sama."
+          "title": "Main berdua atau lawan CPU",
+          "text": "Main berhadapan dengan satu HP atau berlatih tanpa internet melawan CPU. Tersedia tiga tingkat kesulitan CPU."
         },
         {
-          "title": "Tingkat berbeda, seru bersama",
-          "text": "Pilih kelas dan tingkat kesulitan yang sesuai untuk setiap pemain agar anak dan orang dewasa bisa ikut bermain."
+          "title": "Pilih tingkat dan penampilanmu",
+          "text": "Setiap pemain memilih kelas dan tingkat sendiri. Kumpulkan lima jenis aksesori dalam empat warna, termasuk topi, kacamata, dan mahkota."
         },
         {
           "title": "Tantang lawan dari jauh",
-          "text": "Mainkan duel daring bersama teman atau lawan acak. Permainan daring memerlukan koneksi internet."
+          "text": "Duel daring bersama teman atau lawan acak, lalu lihat karakter dan rating tiga pemain teratas di setiap kelas."
         }
       ],
       "steps": [
-        "Pilih permainan dua pemain di satu perangkat atau permainan daring.",
+        "Pilih dua pemain di satu HP, CPU tanpa internet, atau permainan daring.",
         "Atur kelas, tingkat, dan karakter, lalu mulai pertarungan.",
         "Jawab soal matematika dan gunakan aksi dalam pertarungan untuk menantang lawan."
       ],
-      "future": "Kami sedang menyiapkan duel melawan CPU tanpa internet, aksesori karakter, dan tampilan tiga pemain teratas per kelas. Beberapa tangkapan layar dan video menampilkan fitur yang akan datang ini; ketersediaannya bergantung pada versi yang didistribusikan melalui Google Play.",
+      "future": "Per 22 November 2026, pembaruan berikut telah diajukan untuk ditinjau. Fitur tambahan ini, termasuk soal SMP, belum tersedia untuk umum di Google Play.",
       "faqs": [
         {
           "q": "Bisakah dua orang bermain di satu HP?",
@@ -167,7 +167,11 @@
         },
         {
           "q": "Apakah koneksi internet diperlukan?",
-          "a": "Duel daring memerlukan koneksi internet. Mode melawan CPU tanpa internet sedang disiapkan untuk pembaruan mendatang; periksa versi dan informasi di Google Play."
+          "a": "Dua pemain di satu HP dan duel CPU dapat dimainkan tanpa internet. Duel daring dan peringkat memerlukan koneksi internet."
+        },
+        {
+          "q": "Apakah soal SMP sudah bisa dimainkan?",
+          "a": "Soal untuk tiga tahun SMP merupakan bagian dari 1.1.2 yang sedang ditinjau Google Play per 22 November 2026. Setelah dirilis untuk umum, perbarui aplikasi untuk memilih kelas dan unit yang sudah dipelajari. Kedua pemain memerlukan versi yang kompatibel untuk duel daring dengan soal SMP."
         },
         {
           "q": "Bahasa apa saja yang didukung?",
@@ -177,6 +181,15 @@
           "q": "Apakah game ini memiliki iklan atau pembelian?",
           "a": "Game ini menampilkan iklan banner dan menyediakan pembelian dalam aplikasi untuk menonaktifkan iklan. Pembelian diproses melalui Google Play Billing."
         }
+      ],
+      "updateTeaser": "Versi 1.1.2 dengan soal SMP dan bos kooperatif sedang ditinjau Google Play.",
+      "futureTitle": "1.1.2: sedang ditinjau Google Play",
+      "futureItems": [
+        "Soal untuk tiga tahun SMP, dengan delapan unit per tahun yang dapat dipilih sesuai materi yang sudah dipelajari. Pembagian kelas dan unit mengikuti kurikulum Jepang.",
+        "Setelah masing-masing menyelesaikan lima duel daring sejak pertarungan bos terakhir dan keduanya setuju, dua pemain dapat melawan bos bersama. Kemenangan memberi satu Pecahan Inti untuk setiap pemain; tiga pecahan dapat dibuat menjadi Mahkota Inti Angka.",
+        "Tinjau hingga tiga soal yang salah, baca penjelasannya, lalu coba soal lain dengan bentuk yang sama. Mode lokal dan daring berbagi bank soal yang menghindari pengulangan dari empat duel sebelumnya.",
+        "Soal dewasa bertema delapan profesi dengan waktu menjawab lebih panjang. Lawan CPU daring juga mengubah rating CPU tersendiri, sebesar setengah perubahan pada duel antarmanusia.",
+        "Buka empat latar melalui akumulasi jawaban benar. Nikmati pembukaan duel dengan tirai serta tampilan pengaturan dan hasil yang lebih mudah dibaca."
       ]
     }
   },
