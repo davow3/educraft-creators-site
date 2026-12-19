@@ -24,7 +24,7 @@ Edit `content/ja.json`, `en.json`, `es.json`, `id.json`, and `ko.json`, then reg
 - `sitemap.xml` and `sitemap-pages.txt` list the language selector and the 20 canonical language pages. `robots.txt` points to both. `404.html` prevents Cloudflare's default single-page-app fallback for missing URLs.
 - The legacy privacy deletion anchor `#fight-data-delete` is retained in every language.
 - Screenshots are from local development/review builds and are explicitly labeled as such. Their WebP files preserve the source RGB pixels exactly; sources and dimensions are recorded in `content/screenshot-assets.json`. The Japanese Math Quest Masters page also shows the existing Japanese stage-results screen (`assets/quest-video-cover.png`); it is not reused on other-language pages.
-- Official social links (X, YouTube, and TikTok) live in `socialLinks` in `scripts/build.mjs` and feed the footer links and Organization `sameAs`. App pages also emit `SoftwareApplication` image/screenshot, `BreadcrumbList`, and `FAQPage` structured data from the same content files.
+- Official social links (X, YouTube, and TikTok) live in `socialLinks` in `scripts/build.mjs` and feed the footer links and Organization `sameAs`. Support/contact guidance points to X (@educraftcreator) instead of Google Play App support; Google Play links remain for downloads only. App pages also emit `SoftwareApplication` image/screenshot, `BreadcrumbList`, and `FAQPage` structured data from the same content files.
 
 After publishing, inspect indexing and submit the sitemap in Google Search Console when the verified owner account is available. Code validation and public deployment do not establish Google indexing, ranking, or store approval.
 

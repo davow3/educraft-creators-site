@@ -107,6 +107,28 @@ test('social links, sameAs and Twitter/OG image metadata are present on every pa
  assert.ok(home.includes('<meta name="twitter:site" content="@educraftcreator">'));
 });
 
+test('contact guidance points to X, never to Google Play App support',()=>{
+ const appSupport=['アプリのサポート','App support','Asistencia de la aplicación','Dukungan aplikasi','앱 지원'];
+ for(const lang of langs){
+  const content=read(`content/${lang}.json`);
+  for(const phrase of appSupport)assert.ok(!content.includes(phrase),`${lang} content ${phrase}`);
+  for(const route of routes){
+   const html=read(`${lang}/${route}index.html`);
+   for(const phrase of appSupport)assert.ok(!html.includes(phrase),`${lang}/${route} ${phrase}`);
+  }
+  const home=read(`${lang}/index.html`);
+  const contact=home.slice(home.indexOf('id="contact"'),home.indexOf('</section>',home.indexOf('id="contact"')));
+  assert.ok(contact.includes('@educraftcreator'),`${lang} contact handle`);
+  assert.ok(contact.includes('href="https://x.com/educraftcreator"'),`${lang} contact link`);
+  assert.ok(!contact.includes('play.google.com'),`${lang} contact has no Play link`);
+  const privacy=read(`${lang}/privacy/index.html`);
+  assert.ok(privacy.includes('@educraftcreator'),`${lang} privacy handle`);
+  assert.ok(privacy.includes('>X (@educraftcreator)</a>'),`${lang} privacy link`);
+ }
+ const legacy=read('privacy.html');
+ for(const phrase of appSupport)assert.ok(!legacy.includes(phrase),`legacy privacy ${phrase}`);
+});
+
 test('app pages expose SoftwareApplication images, breadcrumbs and FAQ structured data',()=>{
  for(const lang of langs)for(const [route,app] of [['apps/math-quest/','quest'],['apps/math-fight/','fight']]){
   const html=read(`${lang}/${route}index.html`);

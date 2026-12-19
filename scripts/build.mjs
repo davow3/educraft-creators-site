@@ -10,7 +10,7 @@ const content = Object.fromEntries(languages.map(lang => [lang, JSON.parse(fs.re
 const routes = { home: '', quest: 'apps/math-quest/', fight: 'apps/math-fight/', privacy: 'privacy/' };
 const packages = { quest: 'jp.educraftcreators.mathquestmasters', fight: 'jp.educraftcreators.mathfight' };
 const icons = { quest: 'app-quest-v2.png', fight: 'app-fight.png' };
-// Official social accounts; footer links and Organization sameAs read from this list.
+// Official social accounts; footer links, the contact section, and Organization sameAs read from this list.
 const socialLinks = [
   { id: 'x', url: 'https://x.com/educraftcreator', handle: '@educraftcreator', labelKey: 'followX' },
   { id: 'youtube', url: 'https://www.youtube.com/@educraftcreators', handle: '@educraftcreators', labelKey: 'followYouTube' },
@@ -187,7 +187,7 @@ function home(lang) {
 ${videos(lang)}
 <section class="section intro" id="team"><div class="section-heading"><h2>${esc(h.aboutTitle)}</h2></div><div class="intro-grid">${h.aboutParagraphs.map(paragraph).join('')}</div><h3>${esc(c.ui.team)}</h3><div class="team-grid"><article class="team-member"><img src="/assets/creator-cook.png" alt="${esc(c.ui.artCredit)}" width="150" height="150" loading="lazy"><div><h4>yuichi</h4><p class="role">${esc(c.ui.developer)}</p>${paragraph(c.ui.developerText)}</div></article><article class="team-member"><img src="/assets/creator-eraser.png" alt="${esc(c.ui.artCredit)}" width="150" height="150" loading="lazy"><div><h4>akimichi</h4><p class="role">${esc(c.ui.designer)}</p>${paragraph(c.ui.designerText)}</div></article></div></section>
 <section class="section"><div class="section-heading"><h2>${esc(c.ui.otherApps)}</h2></div><div class="development-grid">${h.otherApps.map(a=>`<article class="development-card"><img src="/assets/${a.icon}" alt="" width="72" height="72" loading="lazy"><div><h3>${esc(a.name)}</h3>${paragraph(a.text)}</div></article>`).join('')}</div></section>
-<section class="section contact-section" id="contact"><h2>${esc(h.contactTitle)}</h2>${paragraph(c.ui.support)}<div class="app-actions">${external(play(lang,'quest'),c.apps.quest.name,'button ghost')}${external(play(lang,'fight'),c.apps.fight.name,'button ghost')}</div><p class="small-note">${esc(c.ui.websiteLanguage)}</p></section>`;
+<section class="section contact-section" id="contact"><h2>${esc(h.contactTitle)}</h2>${paragraph(c.ui.support)}<div class="app-actions">${external(socialLinks[0].url,socialLabel(lang,socialLinks[0]),'button ghost')}</div><p class="small-note">${esc(c.ui.websiteLanguage)}</p></section>`;
 }
 
 function appPage(lang, app) {

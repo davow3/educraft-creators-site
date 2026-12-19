@@ -29,7 +29,7 @@
     "videoJa": "日本語の紹介動画",
     "videoId": "インドネシア語の紹介動画",
     "videoNote": "冒頭の親子はAIで制作した架空の人物です。ゲーム画面はデモ映像で、今後のアップデート予定の機能を含む場合があります。",
-    "support": "お問い合わせ先は、各アプリのGoogle Playページにある「アプリのサポート」からご確認ください。",
+    "support": "お問い合わせは、X（@educraftcreator）へのリプライまたはDMでお願いします。",
     "artCredit": "akimichiによるオリジナルキャラクター",
     "team": "つくっている人たち",
     "developer": "企画・アプリ開発",
@@ -320,7 +320,13 @@
         "id": "policy-8",
         "title": "お問い合わせ",
         "paragraphs": [
-          "Google Playの各アプリページにある「アプリのサポート」からお問い合わせください。"
+          "お問い合わせは、X（@educraftcreator）へのリプライまたはDMでお願いします。"
+        ],
+        "links": [
+          {
+            "url": "https://x.com/educraftcreator",
+            "text": "X (@educraftcreator)"
+          }
         ]
       },
       {

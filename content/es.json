@@ -29,7 +29,7 @@
     "videoJa": "Vídeo en japonés",
     "videoId": "Vídeo en indonesio",
     "videoNote": "La escena familiar del principio utiliza personajes ficticios generados con IA. Las imágenes del juego son una demostración y pueden incluir funciones de próximas actualizaciones.",
-    "support": "Para obtener ayuda, abre Asistencia de la aplicación en la ficha correspondiente de Google Play.",
+    "support": "Para consultas o asistencia, escríbenos en X (@educraftcreator) con una respuesta o un mensaje directo.",
     "artCredit": "Personajes originales de akimichi",
     "team": "Las personas detrás de los juegos",
     "developer": "Planificación y desarrollo",
@@ -309,7 +309,13 @@
         "id": "contact",
         "title": "Contacto",
         "paragraphs": [
-          "Para ponerte en contacto con nosotros, utiliza Asistencia de la aplicación en la ficha de Google Play de cada aplicación."
+          "Para consultas o asistencia, escríbenos en X (@educraftcreator) con una respuesta o un mensaje directo."
+        ],
+        "links": [
+          {
+            "url": "https://x.com/educraftcreator",
+            "text": "X (@educraftcreator)"
+          }
         ]
       },
       {
