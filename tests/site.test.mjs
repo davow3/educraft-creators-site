@@ -88,6 +88,49 @@ test('legacy privacy entries preserve deletion anchors',()=>{
  assert.ok(read('404.html').includes('<meta name="robots" content="noindex">'));
 });
 
+test('social links, sameAs and Twitter/OG image metadata are present on every page',()=>{
+ const social=['https://x.com/educraftcreator','https://www.youtube.com/@educraftcreators','https://www.tiktok.com/@educraftcreators'];
+ for(const lang of langs)for(const route of routes){
+  const html=read(`${lang}/${route}index.html`);
+  for(const url of social)assert.ok(html.includes(`href="${url}"`),`${lang}/${route} ${url}`);
+  assert.ok(html.includes('<meta name="twitter:site" content="@educraftcreator">'));
+  assert.ok(html.includes('<meta property="og:image:width" content="192">'));
+  assert.ok(html.includes('<meta property="og:image:height" content="192">'));
+  assert.match(html,/<meta property="og:image:alt" content="[^"]+">/);
+  assert.match(html,/<meta name="twitter:image" content="https:\/\/educraft-creators-site\.pages\.dev\/assets\/app-[^"]+">/);
+  assert.match(html,/<meta name="twitter:image:alt" content="[^"]+">/);
+  const graph=JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];
+  assert.deepEqual(graph.find(node=>node['@type']==='Organization').sameAs,social);
+ }
+ const home=read('index.html');
+ for(const url of social)assert.ok(home.includes(`href="${url}"`));
+ assert.ok(home.includes('<meta name="twitter:site" content="@educraftcreator">'));
+});
+
+test('app pages expose SoftwareApplication images, breadcrumbs and FAQ structured data',()=>{
+ for(const lang of langs)for(const [route,app] of [['apps/math-quest/','quest'],['apps/math-fight/','fight']]){
+  const html=read(`${lang}/${route}index.html`);
+  const graph=JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];
+  const software=graph.find(node=>node['@type']==='SoftwareApplication');
+  assert.match(software.image,new RegExp(`^${base}/assets/app-`));
+  assert.ok(software.screenshot.includes(`${base}/assets/screenshots/${app}-${lang}.webp`));
+  const breadcrumb=graph.find(node=>node['@type']==='BreadcrumbList');
+  assert.equal(breadcrumb.itemListElement.length,2);
+  assert.equal(breadcrumb.itemListElement[1].item,`${base}/${lang}/${route}`);
+  const faq=graph.find(node=>node['@type']==='FAQPage');
+  const content=JSON.parse(read(`content/${lang}.json`));
+  assert.equal(faq.mainEntity.length,content.apps[app].faqs.length);
+  assert.equal(faq.mainEntity[0].name,content.apps[app].faqs[0].q);
+  assert.equal(faq.mainEntity[0].acceptedAnswer.text,content.apps[app].faqs[0].a);
+ }
+});
+
+test('the Japanese quest page adds the results screenshot, other pages do not reuse it',()=>{
+ assert.ok(read('ja/apps/math-quest/index.html').includes('src="/assets/quest-video-cover.png"'));
+ for(const lang of langs.filter(lang=>lang!=='ja'))assert.ok(!read(`${lang}/apps/math-quest/index.html`).includes('quest-video-cover'));
+ for(const lang of langs)assert.ok(!read(`${lang}/apps/math-fight/index.html`).includes('quest-video-cover'));
+});
+
 test('screenshots have declared assets and were converted without changing pixels',()=>{
  const assets=JSON.parse(read('content/screenshot-assets.json'));assert.equal(assets.length,10);
  for(const asset of assets){assert.ok(fs.existsSync(path.join(root,'assets/screenshots',asset.file)));assert.ok(asset.bytes>0);}

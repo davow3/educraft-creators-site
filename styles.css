@@ -198,6 +198,7 @@ p:last-child { margin-bottom: 0; }
 .small-note { margin-top: 14px !important; color: var(--muted) !important; font-size: .88rem !important; line-height: 1.65; }
 .site-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 18px; padding: 26px max(24px, calc((100vw - 1072px) / 2)); color: #f5fcff; background: #246681; }
 .site-footer a { font-weight: 900; text-decoration: underline; text-underline-offset: 4px; }
+.footer-links { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: start; }
 .footer-meta { display: grid; gap: 3px; text-align: right; font-size: .8rem; line-height: 1.6; }
 
 /* Actual videos stay optional and outside the fast first view. */
@@ -248,9 +249,10 @@ p:last-child { margin-bottom: 0; }
 .steps { padding-left: 1.45rem; margin-top: 24px; }
 .steps li { padding-left: 8px; margin-bottom: 18px; }
 .steps li::marker { color: var(--green); font-weight: 950; }
+.screenshot-gallery { display: grid; gap: 22px; }
 .game-screenshot { margin: 0; }
 .game-screenshot img { width: 100%; border: 5px solid #fff; border-radius: 20px; box-shadow: var(--shadow); }
-.game-screenshot figcaption { margin-top: 13px; color: var(--muted); font-size: .81rem; line-height: 1.6; }
+.screenshot-note { margin: 0; color: var(--muted); font-size: .81rem; line-height: 1.6; }
 .update-note { margin-top: 30px; padding: 20px 22px; border-left: 4px solid #d7a23e; background: #fff4d5; border-radius: 0 14px 14px 0; }
 .update-note p { margin-bottom: 0; }
 .faq-section { padding-top: 16px; }
@@ -345,7 +347,7 @@ p:last-child { margin-bottom: 0; }
   .feature-card { padding-top: 12px; }
   .parent-note { margin-top: 24px; padding: 16px 18px; }
   .play-guide { grid-template-columns: 1fr; gap: 32px; padding-top: 4px; }
-  .game-screenshot { width: min(100%, 280px); justify-self: center; }
+  .screenshot-gallery { width: min(100%, 280px); justify-self: center; }
   .update-note { padding: 18px; }
   .faq-section { padding-top: 8px; }
   .faq-section details { padding: 18px 0; }

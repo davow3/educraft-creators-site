@@ -39,6 +39,7 @@
     "otherApps": "Más juegos en desarrollo",
     "questShot": "Pantalla de inicio de Math Quest Masters en español",
     "fightShot": "Pantalla de inicio de Batalla Matemática en español",
+    "questResultShot": "Pantalla de resultados de Math Quest Masters en japonés",
     "websiteLanguage": "La página de entrada del sitio utiliza el idioma preferido de tu navegador. Puedes cambiar de idioma en cualquier momento. Tu elección se guarda solo en este navegador.",
     "menu": "Menú",
     "download": "Descargar en Google Play",
@@ -47,7 +48,11 @@
     "pauseAnimation": "Pausar la animación",
     "playAnimation": "Reproducir la animación",
     "cookAnimation": "Un cocinero prepara un plato divertido con números",
-    "openingCaption": "Una pizca de números, un mundo de juegos."
+    "openingCaption": "Una pizca de números, un mundo de juegos.",
+    "social": "Redes sociales oficiales",
+    "followX": "Síguenos en X",
+    "followYouTube": "Canal de YouTube",
+    "followTikTok": "Síguenos en TikTok"
   },
   "home": {
     "title": "Juegos de matemáticas para niños y duelos en familia | EduCraft Creators",

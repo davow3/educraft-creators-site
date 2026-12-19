@@ -39,6 +39,7 @@
     "otherApps": "개발 중인 다른 게임",
     "questShot": "산수 퀘스트 마스터즈의 한국어 홈 화면",
     "fightShot": "산수 파이트의 한국어 홈 화면",
+    "questResultShot": "산수 퀘스트 마스터즈의 스테이지 결과 화면",
     "websiteLanguage": "사이트 첫 진입 페이지에서는 브라우저의 선호 언어를 사용합니다. 언어는 언제든지 바꿀 수 있으며, 선택한 언어는 이 브라우저에만 저장됩니다.",
     "menu": "메뉴",
     "download": "Google Play에서 다운로드",
@@ -47,7 +48,11 @@
     "pauseAnimation": "애니메이션 일시정지",
     "playAnimation": "애니메이션 재생",
     "cookAnimation": "요리사가 숫자로 재미있는 요리를 만드는 애니메이션",
-    "openingCaption": "숫자 한 스푼, 놀이 가득."
+    "openingCaption": "숫자 한 스푼, 놀이 가득.",
+    "social": "공식 SNS",
+    "followX": "X에서 팔로우",
+    "followYouTube": "YouTube 채널",
+    "followTikTok": "TikTok에서 팔로우"
   },
   "home": {
     "title": "어린이 산수 학습 게임과 가족 대결 | EduCraft Creators",
