@@ -29,7 +29,7 @@
     "videoJa": "일본어 영상",
     "videoId": "인도네시아어 영상",
     "videoNote": "영상 도입부의 가족은 AI로 만든 가상의 인물입니다. 게임 장면은 시연 화면이며, 향후 추가될 기능이 포함될 수 있습니다.",
-    "support": "도움이 필요하면 해당 앱의 Google Play 페이지에서 앱 지원을 열어 주세요.",
+    "support": "문의 사항은 X(@educraftcreator)에 답글이나 DM으로 보내 주세요.",
     "artCredit": "오리지널 캐릭터: akimichi",
     "team": "게임을 만드는 사람들",
     "developer": "기획 및 개발",
@@ -309,7 +309,13 @@
         "id": "contact",
         "title": "문의",
         "paragraphs": [
-          "문의하려면 각 앱의 Google Play 페이지에서 앱 지원을 이용해 주세요."
+          "문의 사항은 X(@educraftcreator)에 답글이나 DM으로 보내 주세요."
+        ],
+        "links": [
+          {
+            "url": "https://x.com/educraftcreator",
+            "text": "X (@educraftcreator)"
+          }
         ]
       },
       {

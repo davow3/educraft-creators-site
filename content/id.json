@@ -29,7 +29,7 @@
     "videoJa": "Video berbahasa Jepang",
     "videoId": "Video berbahasa Indonesia",
     "videoNote": "Adegan keluarga di awal video menggunakan tokoh fiktif yang dibuat dengan AI. Cuplikan game merupakan demonstrasi dan mungkin menampilkan fitur yang belum dirilis.",
-    "support": "Untuk mendapatkan bantuan, buka Dukungan aplikasi di halaman Google Play aplikasi terkait.",
+    "support": "Untuk pertanyaan atau bantuan, silakan hubungi kami melalui balasan atau DM di X (@educraftcreator).",
     "artCredit": "Karakter orisinal karya akimichi",
     "team": "Tim di balik game",
     "developer": "Perencanaan dan pengembangan",
@@ -309,7 +309,13 @@
         "id": "contact",
         "title": "Kontak",
         "paragraphs": [
-          "Hubungi kami melalui Dukungan aplikasi di halaman Google Play masing-masing aplikasi."
+          "Untuk pertanyaan atau bantuan, silakan hubungi kami melalui balasan atau DM di X (@educraftcreator)."
+        ],
+        "links": [
+          {
+            "url": "https://x.com/educraftcreator",
+            "text": "X (@educraftcreator)"
+          }
         ]
       },
       {

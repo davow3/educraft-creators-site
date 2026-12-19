@@ -29,7 +29,7 @@
     "videoJa": "Video in Japanese",
     "videoId": "Video in Indonesian",
     "videoNote": "The opening family scene uses fictional AI-generated people. Game footage is a demonstration and may include upcoming features.",
-    "support": "For support, open App support on the relevant Google Play listing.",
+    "support": "For questions or support, please reply to or send a direct message to us on X (@educraftcreator).",
     "artCredit": "Original characters by akimichi",
     "team": "The people behind the games",
     "developer": "Planning and development",
@@ -309,7 +309,13 @@
         "id": "contact",
         "title": "Contact",
         "paragraphs": [
-          "Use App support on each app's Google Play listing to contact us."
+          "For questions or support, please reply to or send a direct message to us on X (@educraftcreator)."
+        ],
+        "links": [
+          {
+            "url": "https://x.com/educraftcreator",
+            "text": "X (@educraftcreator)"
+          }
         ]
       },
       {
