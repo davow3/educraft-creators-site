@@ -39,6 +39,7 @@
     "otherApps": "More games in development",
     "questShot": "Math Quest Masters home screen in English",
     "fightShot": "Math Fight home screen in English",
+    "questResultShot": "Math Quest Masters stage results screen in Japanese",
     "websiteLanguage": "The website uses your browser's preferred language at its main entry page. You can switch languages at any time. Your selection is stored only in this browser.",
     "menu": "Menu",
     "download": "Download on Google Play",
@@ -47,7 +48,11 @@
     "pauseAnimation": "Pause animation",
     "playAnimation": "Play animation",
     "cookAnimation": "A cook turns numbers into a playful dish",
-    "openingCaption": "A spoonful of numbers. A world of play."
+    "openingCaption": "A spoonful of numbers. A world of play.",
+    "social": "Official social media",
+    "followX": "Follow on X",
+    "followYouTube": "YouTube channel",
+    "followTikTok": "Follow on TikTok"
   },
   "home": {
     "title": "Math learning games for kids and family battles | EduCraft Creators",

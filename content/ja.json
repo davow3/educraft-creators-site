@@ -39,6 +39,7 @@
     "otherApps": "ほかにも開発中のゲーム",
     "questShot": "さんすうクエスト マスターズの日本語ホーム画面",
     "fightShot": "さんすうファイトの日本語ホーム画面",
+    "questResultShot": "さんすうクエスト マスターズのステージ結果画面",
     "websiteLanguage": "トップURLではブラウザの希望言語を使って表示します。言語はいつでも切り替えられ、選択はこのブラウザ内だけに保存されます。",
     "menu": "メニュー",
     "download": "Google Playでダウンロード",
@@ -47,7 +48,11 @@
     "pauseAnimation": "アニメを止める",
     "playAnimation": "アニメを再生",
     "cookAnimation": "コックが数字を料理するアニメーション",
-    "openingCaption": "数字をひとさじ。遊びをたっぷり。"
+    "openingCaption": "数字をひとさじ。遊びをたっぷり。",
+    "social": "公式SNS",
+    "followX": "Xでフォロー",
+    "followYouTube": "YouTubeチャンネル",
+    "followTikTok": "TikTokでフォロー"
   },
   "home": {
     "title": "小学生の算数学習ゲーム・親子対戦アプリ｜EduCraft Creators",

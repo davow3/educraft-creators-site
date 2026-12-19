@@ -39,6 +39,7 @@
     "otherApps": "Game lain yang sedang dikembangkan",
     "questShot": "Tampilan beranda Math Quest Masters dalam bahasa Indonesia",
     "fightShot": "Tampilan beranda Pertarungan Matematika dalam bahasa Indonesia",
+    "questResultShot": "Layar hasil Math Quest Masters dalam bahasa Jepang",
     "websiteLanguage": "Saat membuka alamat utama situs, bahasa tampilan mengikuti bahasa pilihan browser. Bahasa dapat diubah kapan saja. Pilihan Anda hanya disimpan di browser ini.",
     "menu": "Menu",
     "download": "Unduh di Google Play",
@@ -47,7 +48,11 @@
     "pauseAnimation": "Jeda animasi",
     "playAnimation": "Putar animasi",
     "cookAnimation": "Koki meracik angka menjadi hidangan yang seru",
-    "openingCaption": "Racik angka, mulai petualangan."
+    "openingCaption": "Racik angka, mulai petualangan.",
+    "social": "Media sosial resmi",
+    "followX": "Ikuti di X",
+    "followYouTube": "Kanal YouTube",
+    "followTikTok": "Ikuti di TikTok"
   },
   "home": {
     "title": "Game belajar matematika anak dan duel keluarga | EduCraft Creators",

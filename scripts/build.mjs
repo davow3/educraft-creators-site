@@ -10,12 +10,39 @@ const content = Object.fromEntries(languages.map(lang => [lang, JSON.parse(fs.re
 const routes = { home: '', quest: 'apps/math-quest/', fight: 'apps/math-fight/', privacy: 'privacy/' };
 const packages = { quest: 'jp.educraftcreators.mathquestmasters', fight: 'jp.educraftcreators.mathfight' };
 const icons = { quest: 'app-quest-v2.png', fight: 'app-fight.png' };
+// Official social accounts; footer links and Organization sameAs read from this list.
+const socialLinks = [
+  { id: 'x', url: 'https://x.com/educraftcreator', handle: '@educraftcreator', labelKey: 'followX' },
+  { id: 'youtube', url: 'https://www.youtube.com/@educraftcreators', handle: '@educraftcreators', labelKey: 'followYouTube' },
+  { id: 'tiktok', url: 'https://www.tiktok.com/@educraftcreators', handle: '@educraftcreators', labelKey: 'followTikTok' },
+];
+const iconSize = 192;
 const href = (lang, page = 'home') => `/${lang}/${routes[page]}`;
 const esc = value => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 const play = (lang, app) => `https://play.google.com/store/apps/details?id=${packages[app]}&hl=${lang}`;
 const external = (url, text, cls = '') => `<a${cls ? ` class="${cls}"` : ''} href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(text)}</a>`;
 const button = (url, text, ghost = false) => `<a class="button ${ghost ? 'ghost' : 'primary'}" href="${esc(url)}">${esc(text)}</a>`;
 const paragraph = text => `<p>${esc(text)}</p>`;
+const socialLabel = (lang, link) => `${content[lang].ui[link.labelKey]} (${link.handle})`;
+const socialLinksHtml = lang => socialLinks.map(link => external(link.url, socialLabel(lang, link))).join('');
+// Existing home-screen capture per language. The quest results screen only exists
+// with Japanese text, so it is shown on the Japanese page only (same rule as videos).
+function appScreenshots(lang, app) {
+  const shots = [{ src: `/assets/screenshots/${app}-${lang}.webp`, alt: content[lang].ui[app + 'Shot'], width: 1080, height: 2104 }];
+  if (app === 'quest' && lang === 'ja') shots.push({ src: '/assets/quest-video-cover.png', alt: content.ja.ui.questResultShot, width: 1080, height: 2400 });
+  return shots;
+}
+function socialMeta(image, alt) {
+  const url = `${origin}/assets/${image}`;
+  return `<meta property="og:image" content="${url}">
+<meta property="og:image:width" content="${iconSize}">
+<meta property="og:image:height" content="${iconSize}">
+<meta property="og:image:alt" content="${esc(alt)}">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:site" content="${socialLinks[0].handle}">
+<meta name="twitter:image" content="${url}">
+<meta name="twitter:image:alt" content="${esc(alt)}">`;
+}
 const introAssets = `<link rel="preload" href="/assets/educraft-logo.png" as="image" fetchpriority="high">
 <link rel="stylesheet" href="/site-intro.css?v=20261122">
 <script src="/site-intro.js?v=20261122"></script>`;
@@ -52,8 +79,7 @@ ${alternateHtml('home')}
 <meta property="og:type" content="website">
 <meta property="og:url" content="${origin}/">
 <meta property="og:site_name" content="EduCraft Creators">
-<meta property="og:image" content="${origin}/assets/${icons.quest}">
-<meta name="twitter:card" content="summary">
+${socialMeta(icons.quest, content.en.apps.quest.name)}
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/styles.css?v=20261101">
@@ -68,6 +94,7 @@ ${introAssets}
 <p>Explore math games for children and families.</p>
 </div>
 ${languageLinks(null, 'home')}
+<p>${socialLinksHtml('en')}</p>
 </main>
 </body>
 </html>
@@ -86,11 +113,20 @@ function frame(lang, page, body, entry = '') {
   const item = page === 'home' ? c.home : page === 'privacy' ? c.privacy : c.apps[page];
   const url = origin + href(lang, page);
   const graph = [
-    {'@type':'Organization','@id':`${origin}/#organization`,name:'EduCraft Creators',url:origin,logo:`${origin}/favicon.png`},
+    {'@type':'Organization','@id':`${origin}/#organization`,name:'EduCraft Creators',url:origin,logo:`${origin}/favicon.png`,sameAs:socialLinks.map(link => link.url)},
     page === 'home' ? {'@type':'WebSite','@id':`${origin}/#website`,url:origin,name:'EduCraft Creators',publisher:{'@id':`${origin}/#organization`},inLanguage:languages} :
       page === 'privacy' ? {'@type':'WebPage',url,name:item.title,inLanguage:lang} :
-      {'@type':'SoftwareApplication',name:item.name,url,description:item.description,operatingSystem:'Android',applicationCategory:'EducationalApplication',inLanguage:languages,downloadUrl:play(lang,page),publisher:{'@id':`${origin}/#organization`}}
+      {'@type':'SoftwareApplication',name:item.name,url,description:item.description,operatingSystem:'Android',applicationCategory:'EducationalApplication',inLanguage:languages,downloadUrl:play(lang,page),image:`${origin}/assets/${icons[page]}`,screenshot:appScreenshots(lang,page).map(shot => origin + shot.src),publisher:{'@id':`${origin}/#organization`}}
   ];
+  if (!['home','privacy'].includes(page)) {
+    graph.push(
+      {'@type':'BreadcrumbList',itemListElement:[
+        {'@type':'ListItem',position:1,name:c.ui.home,item:origin + href(lang)},
+        {'@type':'ListItem',position:2,name:item.name,item:url},
+      ]},
+      {'@type':'FAQPage',inLanguage:lang,mainEntity:item.faqs.map(faq => ({'@type':'Question',name:faq.q,acceptedAnswer:{'@type':'Answer',text:faq.a}}))},
+    );
+  }
   const data = JSON.stringify({'@context':'https://schema.org','@graph':graph}).replace(/</g,'\\u003c');
   const image = page === 'fight' ? icons.fight : icons.quest;
   return `<!doctype html>
@@ -109,8 +145,7 @@ ${alternateHtml(page)}
 <meta property="og:site_name" content="EduCraft Creators">
 <meta property="og:locale" content="${c.ogLocale}">
 ${languages.filter(x => x !== lang).map(x => `<meta property="og:locale:alternate" content="${content[x].ogLocale}">`).join('\n')}
-<meta property="og:image" content="${origin}/assets/${image}">
-<meta name="twitter:card" content="summary">
+${socialMeta(image, page === 'fight' ? c.apps.fight.name : c.apps.quest.name)}
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -126,7 +161,7 @@ ${languages.filter(x => x !== lang).map(x => `<meta property="og:locale:alternat
 <details class="site-menu" data-site-menu><summary data-menu-toggle aria-label="${esc(c.ui.menu)}"><span class="menu-dots" aria-hidden="true">⋯</span></summary><div class="menu-panel"><nav class="nav" aria-label="${esc(c.ui.menu)}"><a href="${href(lang)}"${page === 'home' ? ' aria-current="page"' : ''}>${esc(c.ui.home)}</a><a href="${href(lang)}#apps">${esc(c.ui.apps)}</a><a href="${href(lang)}#team">${esc(c.ui.about)}</a><a href="${href(lang)}#contact">${esc(c.ui.contact)}</a><a href="${href(lang,'privacy')}"${page === 'privacy' ? ' aria-current="page"' : ''}>${esc(c.ui.privacy)}</a></nav><details class="language-picker"><summary>🌐 ${names[lang]}</summary>${languageLinks(lang,page)}</details></div></details>
 </header>
 <main id="main">${body}</main>
-<footer class="site-footer"><a href="${href(lang,'privacy')}">${esc(c.ui.privacy)}</a><div class="footer-meta"><span>${esc(c.ui.footer)}</span><span>© 2026– EduCraft Studio / EduCraft Creators</span></div></footer>
+<footer class="site-footer"><nav class="footer-links" aria-label="${esc(c.ui.social)}"><a href="${href(lang,'privacy')}">${esc(c.ui.privacy)}</a>${socialLinksHtml(lang)}</nav><div class="footer-meta"><span>${esc(c.ui.footer)}</span><span>© 2026– EduCraft Studio / EduCraft Creators</span></div></footer>
 ${downloadDock(lang,page)}
 </body></html>\n`;
 }
@@ -160,7 +195,7 @@ function appPage(lang, app) {
   return `<div class="section breadcrumbs"><a href="${href(lang)}">${esc(c.ui.home)}</a><span aria-hidden="true"> / </span><span>${esc(a.name)}</span></div>
 <section class="app-hero section"><div><p class="status completed">${esc(c.ui.available)}</p><h1>${esc(a.name)}</h1><p class="app-tagline">${esc(a.tagline)}</p><p class="lead">${esc(a.summary)}</p><div class="hero-actions">${external(play(lang,app),c.ui.play,'button primary')}${button(href(lang,'privacy'),c.ui.privacy,true)}</div></div>${app === 'quest' ? '<div class="app-hero-art quest-scene" aria-hidden="true"><img class="character-motion" src="/assets/hero-adventurer.webp" alt="" width="512" height="512" decoding="async"></div>' : '<div class="app-hero-art fight-scene" aria-hidden="true"><img class="opponent-left character-motion" src="/assets/fight-cook.webp" alt="" width="512" height="512" decoding="async"><span class="versus">VS</span><img class="opponent-right character-motion" src="/assets/fight-knight.webp" alt="" width="512" height="512" decoding="async"></div>'}</section>
 <section class="section"><div class="feature-grid">${a.features.map(f=>`<article class="feature-card"><h2>${esc(f.title)}</h2>${paragraph(f.text)}</article>`).join('')}</div><div class="parent-note">${paragraph(a.audience)}${paragraph(a.billing)}</div></section>
-<section class="section play-guide"><div><h2>${esc(c.ui.how)}</h2><ol class="steps">${a.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>${a.future ? `<aside class="update-note"><h3>${esc(a.futureTitle || c.ui.plans)}</h3>${paragraph(a.future)}${a.futureItems ? `<ul>${a.futureItems.map(item=>`<li>${esc(item)}</li>`).join('')}</ul>` : ''}</aside>` : ''}</div><figure class="game-screenshot"><img src="/assets/screenshots/${app}-${lang}.webp" alt="${esc(c.ui[app+'Shot'])}" width="1080" height="2104" loading="lazy" decoding="async"><figcaption>${esc(c.ui.screenshotNote)}</figcaption></figure></section>
+<section class="section play-guide"><div><h2>${esc(c.ui.how)}</h2><ol class="steps">${a.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>${a.future ? `<aside class="update-note"><h3>${esc(a.futureTitle || c.ui.plans)}</h3>${paragraph(a.future)}${a.futureItems ? `<ul>${a.futureItems.map(item=>`<li>${esc(item)}</li>`).join('')}</ul>` : ''}</aside>` : ''}</div><div class="screenshot-gallery" role="group" aria-label="${esc(c.ui.screenshots)}">${appScreenshots(lang,app).map(shot => `<figure class="game-screenshot"><img src="${shot.src}" alt="${esc(shot.alt)}" width="${shot.width}" height="${shot.height}" loading="lazy" decoding="async"></figure>`).join('')}<p class="screenshot-note">${esc(c.ui.screenshotNote)}</p></div></section>
 <section class="section faq-section"><h2>${esc(c.ui.faq)}</h2>${a.faqs.map(f=>`<details><summary>${esc(f.q)}</summary>${paragraph(f.a)}</details>`).join('')}</section>
 <section class="section"><h2>${esc(c.ui.related)}</h2>${card(lang,other)}<div class="app-actions bottom-actions">${button(href(lang),c.ui.backApps,true)}${external(play(lang,app),c.ui.play,'button primary')}</div></section>`;
 }
